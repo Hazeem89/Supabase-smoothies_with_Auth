@@ -1,6 +1,9 @@
 import supabase from '../config/supabaseClient'
 import { useEffect, useState } from 'react'
 
+// components
+import SmoothieCard from '../components/SmoothieCard'
+
 const Home = () => {
   const [Error, setError]= useState(null)
   const [smoothies, setSmoothies]= useState(null)
@@ -30,10 +33,8 @@ const Home = () => {
       {smoothies && (
         <div className="smoothies">
           {smoothies.map(smoothie => (
-            <div key={smoothie.id} className="smoothie">
-              <h3>{smoothie.title}</h3>
-              <p>{smoothie.recipe}</p>
-              <p>Rating: {smoothie.rating}/10</p>
+            <div className="smoothie-grid" >
+              <SmoothieCard smoothie={smoothie} key={smoothie.id} />
             </div>
           ))}
         </div>

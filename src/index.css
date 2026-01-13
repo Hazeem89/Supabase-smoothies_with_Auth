@@ -32,3 +32,34 @@ nav h1 {
   margin: 20px auto;
   padding: 20px;
 }
+
+.smoothie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr, 1fr, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.smoothie-card {
+  width: 100%;
+  background: #fff;
+  box-sizing: border-box;
+  border-radius: 6px;
+  padding: 15px;
+  font-weight: 500;
+  color: #333;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.rating {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-weight:normal;
+  background: var(--secondary);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-align: center;
+}
