@@ -94,7 +94,7 @@ const Create = () => {
       // Navigate to home page after 1.5 seconds
       setTimeout(() => {
         Navigate('/')
-      }, 3000)
+      }, 2000)
       
     }
   }

@@ -11,8 +11,10 @@ function App() {
     <BrowserRouter>
       <nav>
         <h1>Supa Smoothies</h1>
-        <Link to="/">Home</Link>
-        <Link to="/create">Create New Smoothie</Link>
+        <div>
+          <Link to="/create">Create New Smoothie</Link>
+          <Link to="/">Home</Link>
+        </div>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
