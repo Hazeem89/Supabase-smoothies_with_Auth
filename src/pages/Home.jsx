@@ -1,5 +1,7 @@
 import supabase from '../config/supabaseClient'
 import { useEffect, useState } from 'react'
+import { useContext } from 'react'
+import { AuthContext } from '../context/AuthContext'
 
 // components
 import SmoothieCard from '../components/SmoothieCard'
@@ -8,6 +10,7 @@ const Home = () => {
   const [Error, setError]= useState(null)
   const [smoothies, setSmoothies]= useState(null)
   const [orderBy, setOrderBy]= useState('created_at')
+  const {user, setUser} = useContext(AuthContext)
 
   useEffect(() => {
 
@@ -33,6 +36,7 @@ const Home = () => {
 
   return (
     <main className="page home">
+      {user ? <p>Welcome back, {user.email}!</p> : <p>Please log in to create and manage your smoothies.</p>}
       {Error && <p>{Error}</p>}
       {smoothies && (
         <div className="smoothies">

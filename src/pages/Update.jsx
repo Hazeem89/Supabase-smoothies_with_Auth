@@ -108,7 +108,7 @@ const Update = () => {
 
   return (
     <div className="page update">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className='form-container'>
         <h2>Update Smoothie</h2>
         <label>
           <span>Smoothie Title:</span>

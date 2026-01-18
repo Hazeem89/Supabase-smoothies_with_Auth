@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
 import supabase from '../config/supabaseClient'
 import { useNavigate } from 'react-router-dom'
-
+import { useAuth } from '../context/AuthContext'
 
 const Create = () => {
   const Navigate = useNavigate()
+  const { user } = useAuth()
 
   const [smoothies, setSmoothies] = useState(null)
   const [title, setTitle] = useState('')
@@ -71,10 +72,10 @@ const Create = () => {
       return
     }
 
-    // insert new smoothie into supabase
+    // insert new smoothie into supabase (with user_id)
     const { data, error } = await supabase
       .from('smoothies')
-      .insert([{ title, recipe, rating: numRating }])
+      .insert([{ title, recipe, rating: numRating, user_id: user.id }])
       .select()
     
     if (error) {
@@ -91,7 +92,7 @@ const Create = () => {
       setRating('')
       setSuccess(true)
       fetchSmoothies()  // Refresh the smoothies list to include the new 
-      // Navigate to home page after 1.5 seconds
+      // Navigate to home page after 2 seconds
       setTimeout(() => {
         Navigate('/')
       }, 2000)
@@ -117,7 +118,7 @@ const Create = () => {
 
   return (
     <div className="page create">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className='form-container'>
         <h2>Add a New Smoothie</h2>
         <label>
           <span>Smoothie Title:</span>

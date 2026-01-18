@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom"
 import supabase from '../config/supabaseClient'
+import { useAuth } from '../context/AuthContext'
 import { FaEdit } from "react-icons/fa"
 import { FaTrashCan } from "react-icons/fa6"
 
 const SmoothieCard = ({ smoothie }) => {
-    
+    const { user } = useAuth()
+
     const handleDelete = async () => {
         // Confirm before deleting
         if (!window.confirm(`Are you sure you want to delete "${smoothie.title}"?`)) {
@@ -36,14 +38,18 @@ const SmoothieCard = ({ smoothie }) => {
             </Link>
             <p>{smoothie.recipe}</p>
             <div className="rating">{smoothie.rating}/10</div>
-            <span className="update-tag">
-                <Link to={`/update/${smoothie.id}`}><FaEdit /></Link>
-            </span>
-            <span className="delete-tag">
-                <button onClick={handleDelete}>
-                    <FaTrashCan />
-                </button>
-            </span>
+            {user && user.id === smoothie.user_id && (
+                <div className="card-actions">
+                    <span className="update-tag">
+                        <Link to={`/update/${smoothie.id}`}><FaEdit /></Link>
+                    </span>
+                    <span className="delete-tag">
+                        <button onClick={handleDelete}>
+                            <FaTrashCan />
+                        </button>
+                    </span>
+                </div>
+            )}
         </div>
     )
 }

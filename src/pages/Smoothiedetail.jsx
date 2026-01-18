@@ -3,10 +3,12 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { FaTrash, FaArrowLeft } from 'react-icons/fa6'
 import { FaEdit } from "react-icons/fa"
 import supabase from '../config/supabaseClient'
+import { useAuth } from '../context/AuthContext'
 
 const SmoothieDetail = () => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [smoothie, setSmoothie] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -74,16 +76,18 @@ const SmoothieDetail = () => {
         <Link to="/" className="back-button">
           <FaArrowLeft /> Back to List
         </Link>
-        <div className="actions">
-          <Link to={`/update/${id}`} className="update-tag">
-            <FaEdit /> Edit
-          </Link>
-          <span className="delete-tag">
-            <button onClick={handleDelete}>
-              <FaTrash /> Delete
-            </button>
-          </span>
-        </div>
+        {user && user.id === smoothie.user_id && (
+          <div className="actions">
+            <Link to={`/update/${id}`} className="update-tag">
+              <FaEdit /> Edit
+            </Link>
+            <span className="delete-tag">
+              <button onClick={handleDelete}>
+                <FaTrash /> Delete
+              </button>
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="detail-content">
